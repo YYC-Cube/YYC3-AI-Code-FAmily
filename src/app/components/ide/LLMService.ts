@@ -111,13 +111,15 @@ export function hasApiKey(providerId: ProviderId): boolean {
   return !!getApiKey(providerId);
 }
 
-export function initializeApiKeysFromEnv(): void {
+export function initializeApiKeysFromEnv(
+  env: Record<string, string | undefined> = (import.meta as unknown as { env?: Record<string, string | undefined> }).env ?? {},
+): void {
   const envMappings: Array<{ providerId: ProviderId; envKey: string }> = [
     { providerId: "zai-plan", envKey: "VITE_ZHIPU_API_KEY" },
   ];
 
   for (const { providerId, envKey } of envMappings) {
-    const envValue = (import.meta as unknown as { env: Record<string, string | undefined> }).env?.[envKey];
+    const envValue = env[envKey];
     if (envValue && !hasApiKey(providerId)) {
       setApiKey(providerId, envValue);
       logger.info(`Initialized API key for ${providerId} from env ${envKey}`);

@@ -41,15 +41,9 @@ export default defineConfig({
     testTimeout: 10_000,
     hookTimeout: 15_000,
 
-    // ── 并行 ──
+    // ── 并行（vitest 5 已移除 poolOptions，改用 maxWorkers）──
     pool: 'threads',
-    poolOptions: {
-      threads: {
-        singleThread: false,
-        minThreads: 1,
-        maxThreads: 4,
-      },
-    },
+    maxWorkers: 4,
 
     // ── 覆盖率 ──
     coverage: {
